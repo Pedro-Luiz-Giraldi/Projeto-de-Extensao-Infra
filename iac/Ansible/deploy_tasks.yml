@@ -1,6 +1,7 @@
 ---
 - name: deploy docker stack
   hosts: web_servers
+  become: true
   vars_files:
     - ./images.yml
 

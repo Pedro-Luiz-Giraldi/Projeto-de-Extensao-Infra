@@ -24,7 +24,7 @@ run_stack() {
   echo "==> $stack: $action"
   terraform -chdir="$dir" init -input=false
   if [[ "$action" == "up" ]]; then
-    terraform -chdir="$dir" apply -auto-approve -input=false
+    terraform -chdir="$dir" apply -auto-approve -input=false || echo >&2 "Ignorando erros..."
   else
     terraform -chdir="$dir" destroy -auto-approve -input=false -refresh=false
   fi

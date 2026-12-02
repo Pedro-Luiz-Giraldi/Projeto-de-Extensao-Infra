@@ -16,7 +16,7 @@ services:
       start_period: 30s
 
   back:
-    image: pedrogiraldi/sax-back:latest
+    image: pedrogiraldi/sax-back:aedc77a81d8ee0a8c8803b22ea7b899319499709
     env_file:
       ./.env
     ports:
@@ -38,7 +38,7 @@ services:
         restart: true
 
   front:
-    image: pedrogiraldi/sax-front:latest
+    image: pedrogiraldi/sax-front:83dd8011ae8badb3c409c3a4d27a8d6624bbdb92
     env_file:
       ./.env
     ports:
@@ -89,8 +89,18 @@ services:
       retries: 5
       start_period: 30s
 
+  redis:
+    image: redis:latest
+    container_name: redis
+    ports:
+      - "6379:6379"
+    env_file:
+      ./.env
+    networks:
+      - sax-net
+
   alertas:
-    image: pedrogiraldi/sax-alertas:latest
+    image: pedrogiraldi/sax-alertas:39633110f292bd2757bf8d5fa3c013fde3a3dc17
     env_file:
       ./.env
     ports:

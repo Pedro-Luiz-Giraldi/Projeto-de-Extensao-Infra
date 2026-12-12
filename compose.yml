@@ -1,9 +1,11 @@
 services:
 
   db:
-    image: pedrogiraldi/sax-db:5.0
+    image: ${DB_IMG:-pedrogiraldi/sax-db:5.0}
     env_file:
       ./.env
+    ports:
+      - "3306:3306"
     networks:
       sax-net:
         aliases:
@@ -16,7 +18,7 @@ services:
       start_period: 30s
 
   back:
-    image: pedrogiraldi/sax-back:aedc77a81d8ee0a8c8803b22ea7b899319499709
+    image: ${BACK_IMG:-pedrogiraldi/sax-back:aedc77a81d8ee0a8c8803b22ea7b899319499709}
     env_file:
       ./.env
     ports:
@@ -38,7 +40,7 @@ services:
         restart: true
 
   front:
-    image: pedrogiraldi/sax-front:83dd8011ae8badb3c409c3a4d27a8d6624bbdb92
+    image: ${FRONT_IMG:-pedrogiraldi/sax-front:83dd8011ae8badb3c409c3a4d27a8d6624bbdb92}
     env_file:
       ./.env
     ports:
@@ -54,7 +56,7 @@ services:
         restart: true
 
   ia:
-    image: pedrogiraldi/sax-ia:latest
+    image: ${IA_IMG:-pedrogiraldi/sax-ia:latest}
     env_file:
       ./.env
     ports:
@@ -100,7 +102,7 @@ services:
       - sax-net
 
   alertas:
-    image: pedrogiraldi/sax-alertas:39633110f292bd2757bf8d5fa3c013fde3a3dc17
+    image: ${ALERTAS_IMG:-pedrogiraldi/sax-alertas:39633110f292bd2757bf8d5fa3c013fde3a3dc17}
     env_file:
       ./.env
     ports:

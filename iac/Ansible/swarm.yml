@@ -76,6 +76,24 @@ services:
       restart_policy:
         condition: on-failure
 
+  redis:
+    image: redis:latest
+    container_name: redis
+    ports:
+      - "6379:6379"
+    env_file:
+      ./.env
+    networks:
+      - sax-net
+    deploy:
+      mode: replicated
+      replicas: 1
+      placement:
+        constraints:
+          - node.role == manager
+      restart_policy:
+        condition: on-failure
+
   alertas:
     image: ${ALERTAS_IMG:-pedrogiraldi/sax-alertas:latest}
     env_file:
